@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>따뜻한 성탄절 | 크리스마스 카운트다운</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 눈 내리는 캔버스 배경 -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- 은은한 밤하늘 빛 장식 -->
+  <div class="sky-glow" aria-hidden="true"></div>
+
+  <!-- 상단 네비게이션 & 컨트롤 바 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span>성탄의 밤</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#countdown-section">카운트다운</a>
+        <a href="#traditions-section">겨울 이야기</a>
+        <a href="#wishes-section">성탄 소원</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          id="snow-toggle-btn"
+          class="control-btn is-active"
+          type="button"
+          aria-pressed="true"
+          title="눈 세기를 조절합니다"
+        >
+          <span class="btn-icon" aria-hidden="true">❄</span>
+          <span id="snow-label">눈: 보통</span>
+        </button>
+
+        <button
+          id="music-toggle-btn"
+          class="control-btn"
+          type="button"
+          aria-pressed="false"
+          title="캐럴 오르골 멜로디를 재생하거나 멈춥니다"
+        >
+          <span class="btn-icon" aria-hidden="true">♪</span>
+          <span id="music-label">오르골 듣기</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 & 카운트다운 섹션 -->
+    <section id="countdown-section" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow" id="season-badge">2026년 12월 25일 성탄절까지</p>
+          <h1 class="hero-title">
+            하얀 눈이 내리는 밤,<br />
+            <span class="highlight">따뜻한 성탄절</span>을 기다려요
+          </h1>
+          <p class="hero-description">
+            반짝이는 불빛과 포근한 온기가 가득한 겨울,
+            소중한 사람들과 함께 나눌 크리스마스의 순간을 카운트다운으로 만나보세요.
+          </p>
+
+          <!-- 실시간 크리스마스 카운트다운 -->
+          <div class="countdown-wrapper" aria-live="polite">
+            <div id="countdown-grid" class="countdown-grid">
+              <div class="time-card">
+                <span id="days" class="time-value">00</span>
+                <span class="time-label">일</span>
+              </div>
+              <div class="time-card">
+                <span id="hours" class="time-value">00</span>
+                <span class="time-label">시간</span>
+              </div>
+              <div class="time-card">
+                <span id="minutes" class="time-value">00</span>
+                <span class="time-label">분</span>
+              </div>
+              <div class="time-card">
+                <span id="seconds" class="time-value">00</span>
+                <span class="time-label">초</span>
+              </div>
+            </div>
+
+            <div id="christmas-day-banner" class="christmas-banner" hidden>
+              <h2>메리 크리스마스!</h2>
+              <p>오늘은 기다리던 성탄절입니다. 행복과 평화가 가득한 하루 보내세요.</p>
+            </div>
+
+            <p id="countdown-subtext" class="countdown-subtext">
+              매초 설렘이 가까워지고 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 인터랙티브 크리스마스 트리 일러스트 -->
+        <div class="hero-visual">
+          <div class="tree-card">
+            <svg
+              id="christmas-tree-svg"
+              class="tree-svg lights-on"
+              viewBox="0 0 320 380"
+              role="img"
+              aria-label="반짝이는 전구와 별이 장식된 크리스마스 트리"
+            >
+              <defs>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95" />
+                  <stop offset="60%" stop-color="#f4c76b" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#f4c76b" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="treeTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c6b4f" />
+                  <stop offset="100%" stop-color="#174432" />
+                </linearGradient>
+                <linearGradient id="treeMid" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#245c43" />
+                  <stop offset="100%" stop-color="#123829" />
+                </linearGradient>
+                <linearGradient id="treeBot" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1d4d38" />
+                  <stop offset="100%" stop-color="#0d2c20" />
+                </linearGradient>
+              </defs>
+
+              <!-- 바닥 눈 언덕 -->
+              <ellipse cx="160" cy="348" rx="125" ry="18" fill="rgba(235, 245, 255, 0.14)" />
+
+              <!-- 나무 기둥 -->
+              <rect x="142" y="295" width="36" height="48" rx="6" fill="#5c3a24" />
+
+              <!-- 트리 층 -->
+              <polygon points="160,120 50,305 270,305" fill="url(#treeBot)" />
+              <polygon points="160,82 72,240 248,240" fill="url(#treeMid)" />
+              <polygon points="160,48 98,165 222,165" fill="url(#treeTop)" />
+
+              <!-- 가랜드 리본 -->
+              <path
+                d="M115 142 Q160 170 205 142"
+                fill="none"
+                stroke="#e8c373"
+                stroke-width="2.5"
+                stroke-opacity="0.7"
+              />
+              <path
+                d="M88 212 Q160 248 232 212"
+                fill="none"
+                stroke="#e8c373"
+                stroke-width="2.5"
+                stroke-opacity="0.7"
+              />
+              <path
+                d="M66 280 Q160 322 254 280"
+                fill="none"
+                stroke="#e8c373"
+                stroke-width="2.5"
+                stroke-opacity="0.7"
+              />
+
+              <!-- 꼭대기 별 후광 & 별 -->
+              <circle class="star-halo" cx="160" cy="40" r="36" fill="url(#starGlow)" />
+              <polygon
+                class="tree-star"
+                points="160,18 166,33 182,34 170,44 174,60 160,51 146,60 150,44 138,34 154,33"
+                fill="#ffd97d"
+              />
+
+              <!-- 장식 오너먼트 & 전구 -->
+              <circle class="ornament gold delay-1" cx="145" cy="115" r="6" />
+              <circle class="ornament red delay-2" cx="176" cy="134" r="6.5" />
+              <circle class="ornament warm delay-3" cx="128" cy="176" r="6" />
+              <circle class="ornament gold delay-4" cx="166" cy="186" r="7" />
+              <circle class="ornament red delay-1" cx="198" cy="204" r="6" />
+              <circle class="ornament warm delay-2" cx="105" cy="246" r="7" />
+              <circle class="ornament red delay-3" cx="146" cy="258" r="6.5" />
+              <circle class="ornament gold delay-4" cx="188" cy="248" r="7" />
+              <circle class="ornament warm delay-1" cx="224" cy="272" r="6.5" />
+              <circle class="ornament red delay-2" cx="90" cy="288" r="6" />
+              <circle class="ornament gold delay-3" cx="164" cy="292" r="6.5" />
+
+              <!-- 선물 상자 -->
+              <g transform="translate(76, 314)">
+                <rect width="38" height="28" rx="4" fill="#c93b4b" />
+                <rect x="16" width="6" height="28" fill="#f4c76b" />
+                <rect y="11" width="38" height="6" fill="#f4c76b" />
+              </g>
+              <g transform="translate(206, 318)">
+                <rect width="34" height="24" rx="4" fill="#2d6d8e" />
+                <rect x="14" width="6" height="24" fill="#f6e3b4" />
+                <rect y="9" width="34" height="5" fill="#f6e3b4" />
+              </g>
+            </svg>
+
+            <div class="tree-actions">
+              <button id="tree-lights-btn" class="secondary-btn" type="button">
+                트리 전구 끄기
+              </button>
+              <span class="tree-caption">클릭해서 반짝임을 조절해 보세요</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 겨울 이야기 섹션 -->
+    <section id="traditions-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">WINTER MOMENTS</p>
+          <h2 class="section-title">성탄절을 채우는 작은 즐거움</h2>
+          <p class="section-subtitle">
+            차분한 겨울밤에 어울리는 따뜻한 순간들을 모아보았습니다.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">🕯️</div>
+            <h3>촛불과 따뜻한 차 한 잔</h3>
+            <p>
+              창밖으로 눈이 흩날리는 저녁, 은은한 촛불을 켜고 계피 향이 감도는
+              따뜻한 코코아나 뱅쇼 한 잔으로 하루를 천천히 마무리해 보세요.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">✉️</div>
+            <h3>손글씨 크리스마스 카드</h3>
+            <p>
+              한 해 동안 고마웠던 가족과 친구에게 짧은 안부와 진심을 담은
+              카드를 전하면, 어떤 선물보다 오래 남는 온기가 됩니다.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon" aria-hidden="true">🎶</div>
+            <h3>겨울 밤의 캐럴 선율</h3>
+            <p>
+              익숙한 멜로디가 흐르기 시작하면 거리의 공기도 달라집니다.
+              상단의 <strong>오르골 듣기</strong> 버튼으로 작은 성탄 선율을 켜보세요.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 성탄 소원 남기기 섹션 -->
+    <section id="wishes-section" class="section wishes-section">
+      <div class="container wishes-layout">
+        <div class="wish-form-card">
+          <p class="section-kicker">CHRISTMAS WISHES</p>
+          <h2 class="section-title">소원 카드 남기기</h2>
+          <p class="section-subtitle">
+            올겨울 이루고 싶은 소망이나 소중한 사람에게 전하고 싶은 한마디를 적어보세요.
+          </p>
+
+          <form id="wish-form" class="wish-form">
+            <label class="field-label" for="wish-author">보내는 사람</label>
+            <input
+              id="wish-author"
+              type="text"
+              maxlength="20"
+              placeholder="예: 겨울아이"
+              required
+            />
+
+            <label class="field-label" for="wish-icon">장식 아이콘</label>
+            <select id="wish-icon">
+              <option value="🎄">🎄 크리스마스 트리</option>
+              <option value="⛄">⛄ 웃는 눈사람</option>
+              <option value="🎁">🎁 빨간 선물 상자</option>
+              <option value="⭐">⭐ 밤하늘의 별</option>
+            </select>
+
+            <label class="field-label" for="wish-message">성탄절 메시지</label>
+            <textarea
+              id="wish-message"
+              rows="3"
+              maxlength="120"
+              placeholder="모두가 따뜻하고 평안한 연말을 보내기를 바랍니다."
+              required
+            ></textarea>
+
+            <button type="submit" class="primary-btn">소원 카드 달기</button>
+          </form>
+        </div>
+
+        <div class="wish-board-wrap">
+          <div class="wish-board-header">
+            <h3>우리들의 성탄 소원</h3>
+            <span id="wish-count" class="wish-count">3개의 소원</span>
+          </div>
+          <ul id="wish-list" class="wish-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>메리 크리스마스 &amp; 행복한 연말 보내세요 ✦</p>
+      <p class="footer-note">현재 시각 기준으로 성탄절까지 남은 시간을 계산합니다.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
